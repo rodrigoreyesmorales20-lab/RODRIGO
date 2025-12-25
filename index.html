@@ -1,0 +1,396 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red0\green0\blue255;\red255\green255\blue254;
+\red14\green110\blue109;\red144\green1\blue18;\red15\green112\blue1;\red191\green28\blue37;\red19\green118\blue70;
+\red109\green109\blue109;\red251\green0\blue7;\red42\green42\blue42;\red107\green0\blue1;\red9\green60\blue148;
+}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c0\c0\c100000;\cssrgb\c100000\c100000\c99608;
+\cssrgb\c0\c50196\c50196;\cssrgb\c63922\c8235\c8235;\cssrgb\c0\c50196\c0;\cssrgb\c80392\c19216\c19216;\cssrgb\c3529\c52549\c34510;
+\cssrgb\c50196\c50196\c50196;\cssrgb\c100000\c0\c0;\cssrgb\c21961\c21961\c21961;\cssrgb\c50196\c0\c0;\cssrgb\c1569\c31765\c64706;
+}
+\paperw11900\paperh16840\margl1440\margr1440\vieww29200\viewh15480\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \cf5 \strokec5 React\cf0 \strokec2 , \{ useState, useEffect, useCallback \} \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 'react'\cf0 \strokec2 ;\cb1 \
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \cf5 \strokec5 RatingForm\cf0 \strokec2  \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 './components/RatingForm'\cf0 \strokec2 ;\cb1 \
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \cf5 \strokec5 ClassificationList\cf0 \strokec2  \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 './components/ClassificationList'\cf0 \strokec2 ;\cb1 \
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \{ getSupabaseClient \} \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 './supabase'\cf0 \strokec2 ;\cb1 \
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \{ \cf5 \strokec5 ClasificacionRecord\cf0 \strokec2  \} \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 './types'\cf0 \strokec2 ;\cb1 \
+\
+\cf3 \cb4 \strokec3 const\cf0 \strokec2  \cf5 \strokec5 App\cf0 \strokec2 : \cf5 \strokec5 React\cf0 \strokec2 .\cf5 \strokec5 FC\cf0 \strokec2  = () => \{\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4   \cf3 \strokec3 const\cf0 \strokec2  [records, setRecords] = useState<\cf5 \strokec5 ClasificacionRecord\cf0 \strokec2 []>([]);\cb1 \
+\cb4   \cf3 \strokec3 const\cf0 \strokec2  [loading, setLoading] = useState(\cf3 \strokec3 false\cf0 \strokec2 );\cb1 \
+\cb4   \cf3 \strokec3 const\cf0 \strokec2  [error, setError] = useState<\cf3 \strokec3 string\cf0 \strokec2  | \cf3 \strokec3 null\cf0 \strokec2 >(\cf3 \strokec3 null\cf0 \strokec2 );\cb1 \
+\
+\cb4   \cf3 \strokec3 const\cf0 \strokec2  fetchRecords = useCallback(\cf3 \strokec3 async\cf0 \strokec2  () => \{\cb1 \
+\cb4     \cf3 \strokec3 const\cf0 \strokec2  supabase = getSupabaseClient();\cb1 \
+\cb4     \cf3 \strokec3 if\cf0 \strokec2  (!supabase) \cf3 \strokec3 return\cf0 \strokec2 ;\cb1 \
+\
+\cb4     \cf3 \strokec3 try\cf0 \strokec2  \{\cb1 \
+\cb4       \cf3 \strokec3 const\cf0 \strokec2  \{ data, error \} = \cf3 \strokec3 await\cf0 \strokec2  supabase\cb1 \
+\cb4         .\cf3 \strokec3 from\cf0 \strokec2 (\cf6 \strokec6 'clasificacion'\cf0 \strokec2 )\cb1 \
+\cb4         .select(\cf6 \strokec6 '*'\cf0 \strokec2 )\cb1 \
+\cb4         .order(\cf6 \strokec6 'puntuacion'\cf0 \strokec2 , \{ ascending: \cf3 \strokec3 false\cf0 \strokec2  \});\cb1 \
+\
+\cb4       \cf3 \strokec3 if\cf0 \strokec2  (error) \cf3 \strokec3 throw\cf0 \strokec2  error;\cb1 \
+\cb4       setRecords(data || []);\cb1 \
+\cb4     \} \cf3 \strokec3 catch\cf0 \strokec2  (err: \cf3 \strokec3 any\cf0 \strokec2 ) \{\cb1 \
+\cb4       console.error(\cf6 \strokec6 'Error fetching data:'\cf0 \strokec2 , err.message);\cb1 \
+\cb4       setError(err.message);\cb1 \
+\cb4     \}\cb1 \
+\cb4   \}, []);\cb1 \
+\
+\cb4   useEffect(() => \{\cb1 \
+\cb4     fetchRecords();\cb1 \
+\cb4     \cf7 \strokec7 // eslint-disable-next-line react-hooks/exhaustive-deps\cf0 \cb1 \strokec2 \
+\cb4   \}, []);\cb1 \
+\
+\cb4   \cf3 \strokec3 const\cf0 \strokec2  handleSave = \cf3 \strokec3 async\cf0 \strokec2  (nombre: \cf3 \strokec3 string\cf0 \strokec2 , puntuacion: \cf3 \strokec3 number\cf0 \strokec2 ) => \{\cb1 \
+\cb4     \cf3 \strokec3 const\cf0 \strokec2  supabase = getSupabaseClient();\cb1 \
+\cb4     \cf3 \strokec3 if\cf0 \strokec2  (!supabase) \{\cb1 \
+\cb4       alert(\cf6 \strokec6 "Configura URL_SUPABASE y KEY_SUPABASE en supabase.ts para guardar datos."\cf0 \strokec2 );\cb1 \
+\cb4       \cf3 \strokec3 return\cf0 \strokec2 ;\cb1 \
+\cb4     \}\cb1 \
+\
+\cb4     setLoading(\cf3 \strokec3 true\cf0 \strokec2 );\cb1 \
+\cb4     \cf3 \strokec3 try\cf0 \strokec2  \{\cb1 \
+\cb4       \cf3 \strokec3 const\cf0 \strokec2  \{ error \} = \cf3 \strokec3 await\cf0 \strokec2  supabase\cb1 \
+\cb4         .\cf3 \strokec3 from\cf0 \strokec2 (\cf6 \strokec6 'clasificacion'\cf0 \strokec2 )\cb1 \
+\cb4         .insert([\{ nombre, puntuacion \}]);\cb1 \
+\
+\cb4       \cf3 \strokec3 if\cf0 \strokec2  (error) \cf3 \strokec3 throw\cf0 \strokec2  error;\cb1 \
+\cb4       \cf3 \strokec3 await\cf0 \strokec2  fetchRecords();\cb1 \
+\cb4     \} \cf3 \strokec3 catch\cf0 \strokec2  (err: \cf3 \strokec3 any\cf0 \strokec2 ) \{\cb1 \
+\cb4       console.error(\cf6 \strokec6 'Error saving data:'\cf0 \strokec2 , err.message);\cb1 \
+\cb4       alert(\cf6 \strokec6 `Error: \cf0 \strokec2 $\{err.message\}\cf6 \strokec6 `\cf0 \strokec2 );\cb1 \
+\cb4     \} \cf3 \strokec3 finally\cf0 \strokec2  \{\cb1 \
+\cb4       setLoading(\cf3 \strokec3 false\cf0 \strokec2 );\cb1 \
+\cb4     \}\cb1 \
+\cb4   \};\cb1 \
+\
+\cb4   \cf3 \strokec3 return\cf0 \strokec2  (\cb1 \
+\cb4     <div className=\cf6 \strokec6 "min-h-screen bg-slate-950 flex flex-col items-center py-12 px-4 sm:px-6"\cf0 \strokec2 >\cb1 \
+\cb4       <div className=\cf6 \strokec6 "max-w-xl w-full"\cf0 \strokec2 >\cb1 \
+\cb4         \{\cf7 \strokec7 /* Header Section */\cf0 \strokec2 \}\cb1 \
+\cb4         <header className=\cf6 \strokec6 "text-center mb-10"\cf0 \strokec2 >\cb1 \
+\cb4           <div className=\cf6 \strokec6 "inline-block p-2 bg-emerald-500/10 rounded-2xl mb-4"\cf0 \strokec2 >\cb1 \
+\cb4             <svg className=\cf6 \strokec6 "w-12 h-12 text-emerald-500"\cf0 \strokec2  fill=\cf6 \strokec6 "none"\cf0 \strokec2  stroke=\cf6 \strokec6 "currentColor"\cf0 \strokec2  viewBox=\cf6 \strokec6 "0 0 24 24"\cf0 \strokec2  xmlns=\cf6 \strokec6 "http://www.w3.org/2000/svg"\cf0 \strokec2 >\cb1 \
+\cb4               <path strokeLinecap=\cf6 \strokec6 "round"\cf0 \strokec2  strokeLinejoin=\cf6 \strokec6 "round"\cf0 \strokec2  strokeWidth=\cf6 \strokec6 "2"\cf0 \strokec2  d=\cf6 \strokec6 "M13 10V3L4 14h7v7l9-11h-7z"\cf0 \strokec2 ></path>\cb1 \
+\cb4             </svg>\cb1 \
+\cb4           </div>\cb1 \
+\cb4           <h1 className=\cf6 \strokec6 "text-4xl sm:text-5xl font-sport font-bold text-white tracking-tighter mb-2 italic"\cf0 \strokec2 >\cb1 \
+\cb4             \cf5 \strokec5 SPORT\cf0 \strokec2 <span className=\cf6 \strokec6 "text-emerald-500"\cf0 \strokec2 >\cf5 \strokec5 RATE\cf0 \strokec2 </span>\cb1 \
+\cb4           </h1>\cb1 \
+\cb4           <p className=\cf6 \strokec6 "text-slate-400 font-medium tracking-wide uppercase text-xs"\cf0 \strokec2 >\cf5 \strokec5 Sistema\cf0 \strokec2  de \cf5 \strokec5 Evaluaci\cf8 \strokec8 \'f3\cf0 \strokec2 n de \cf5 \strokec5 Rendimiento\cf0 \strokec2 </p>\cb1 \
+\cb4         </header>\cb1 \
+\
+\cb4         \{error && (\cb1 \
+\cb4           <div className=\cf6 \strokec6 "bg-red-500/10 border border-red-500/50 text-red-500 p-4 rounded-xl mb-6 text-sm"\cf0 \strokec2 >\cb1 \
+\cb4             <strong>\cf5 \strokec5 Error\cf0 \strokec2 :</strong> \{error\}. \cf5 \strokec5 Aseg\cf8 \strokec8 \'fa\cf0 \strokec2 rate de que la tabla \cf6 \strokec6 'clasificacion'\cf0 \strokec2  existe en \cf5 \strokec5 Supabase\cf0 \strokec2 .\cb1 \
+\cb4           </div>\cb1 \
+\cb4         )\}\cb1 \
+\
+\cb4         \{\cf7 \strokec7 /* Input Form */\cf0 \strokec2 \}\cb1 \
+\cb4         <\cf5 \strokec5 RatingForm\cf0 \strokec2  onSave=\{handleSave\} isLoading=\{loading\} />\cb1 \
+\
+\cb4         \{\cf7 \strokec7 /* Results List */\cf0 \strokec2 \}\cb1 \
+\cb4         <\cf5 \strokec5 ClassificationList\cf0 \strokec2  records=\{records\} />\cb1 \
+\
+\cb4         \{\cf7 \strokec7 /* Footer */\cf0 \strokec2 \}\cb1 \
+\cb4         <footer className=\cf6 \strokec6 "mt-16 text-center text-slate-600 text-xs font-medium uppercase tracking-widest"\cf0 \strokec2 >\cb1 \
+\cb4           &copy; \cf9 \strokec9 2024\cf0 \strokec2  \cf5 \strokec5 SportRate\cf0 \strokec2  \cf5 \strokec5 Engine\cf0 \strokec2  \cf8 \strokec8 \'95\cf0 \strokec2  \cf5 \strokec5 Powered\cf0 \strokec2  by \cf5 \strokec5 Supabase\cf0 \cb1 \strokec2 \
+\cb4         </footer>\cb1 \
+\cb4       </div>\cb1 \
+\cb4     </div>\cb1 \
+\cb4   );\cb1 \
+\cb4 \};\cb1 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 export\cf0 \strokec2  \cf3 \strokec3 default\cf0 \strokec2  \cf5 \strokec5 App\cf0 \strokec2 ;\cb1 \
+\
+\
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \cf5 \strokec5 React\cf0 \strokec2  \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 'react'\cf0 \strokec2 ;\cb1 \
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \{ \cf5 \strokec5 ClasificacionRecord\cf0 \strokec2  \} \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 '../types'\cf0 \strokec2 ;\cb1 \
+\
+\cf3 \cb4 \strokec3 interface\cf0 \strokec2  \cf5 \strokec5 ClassificationListProps\cf0 \strokec2  \{\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4   records: \cf5 \strokec5 ClasificacionRecord\cf0 \strokec2 [];\cb1 \
+\cb4 \}\cb1 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 const\cf0 \strokec2  \cf5 \strokec5 ClassificationList\cf0 \strokec2 : \cf5 \strokec5 React\cf0 \strokec2 .\cf5 \strokec5 FC\cf0 \strokec2 <\cf5 \strokec5 ClassificationListProps\cf0 \strokec2 > = (\{ records \}) => \{\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4   \cf3 \strokec3 return\cf0 \strokec2  (\cb1 \
+\cb4     <div className=\cf6 \strokec6 "w-full"\cf0 \strokec2 >\cb1 \
+\cb4       <h2 className=\cf6 \strokec6 "text-xl font-sport font-bold text-white mb-6 flex items-center gap-2"\cf0 \strokec2 >\cb1 \
+\cb4         <span className=\cf6 \strokec6 "w-2 h-8 bg-emerald-500 rounded-full inline-block"\cf0 \strokec2 ></span>\cb1 \
+\cb4         \cf5 \strokec5 Ranking\cf0 \strokec2  de \cf5 \strokec5 Clasificaci\cf8 \strokec8 \'f3\cf0 \strokec2 n\cb1 \
+\cb4       </h2>\cb1 \
+\cb4       \cb1 \
+\cb4       <div className=\cf6 \strokec6 "space-y-3"\cf0 \strokec2 >\cb1 \
+\cb4         \{records.length === \cf9 \strokec9 0\cf0 \strokec2  ? (\cb1 \
+\cb4           <div className=\cf6 \strokec6 "text-center py-10 bg-slate-800/30 rounded-xl border border-dashed border-slate-700"\cf0 \strokec2 >\cb1 \
+\cb4             <p className=\cf6 \strokec6 "text-slate-400 italic"\cf0 \strokec2 >\cf5 \strokec5 No\cf0 \strokec2  hay registros a\cf8 \strokec8 \'fa\cf0 \strokec2 n. \cf8 \strokec8 \'a1\cf5 \strokec5 S\cf8 \strokec8 \'e9\cf0 \strokec2  el primero!</p>\cb1 \
+\cb4           </div>\cb1 \
+\cb4         ) : (\cb1 \
+\cb4           records.map((record, index) => (\cb1 \
+\cb4             <div \cb1 \
+\cb4               key=\{record.id || index\}\cb1 \
+\cb4               className=\cf6 \strokec6 "flex items-center justify-between bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 hover:bg-slate-800 transition-colors"\cf0 \cb1 \strokec2 \
+\cb4             >\cb1 \
+\cb4               <div className=\cf6 \strokec6 "flex items-center gap-4"\cf0 \strokec2 >\cb1 \
+\cb4                 <span className=\cf6 \strokec6 "font-sport font-bold text-slate-500 w-6"\cf0 \strokec2 >\cf8 \strokec8 #\cf0 \strokec2 \{index + \cf9 \strokec9 1\cf0 \strokec2 \}</span>\cb1 \
+\cb4                 <span className=\cf6 \strokec6 "font-semibold text-slate-200"\cf0 \strokec2 >\{record.nombre\}</span>\cb1 \
+\cb4               </div>\cb1 \
+\cb4               <div className=\cf6 \strokec6 "flex items-center gap-3"\cf0 \strokec2 >\cb1 \
+\cb4                 <div className=\cf6 \strokec6 "h-2 w-24 bg-slate-700 rounded-full overflow-hidden hidden sm:block"\cf0 \strokec2 >\cb1 \
+\cb4                   <div \cb1 \
+\cb4                     className=\cf6 \strokec6 "h-full bg-emerald-500"\cf0 \strokec2  \cb1 \
+\cb4                     style=\{\{ width: \cf6 \strokec6 `\cf0 \strokec2 $\{record.puntuacion\}\cf6 \strokec6 %`\cf0 \strokec2  \}\}\cb1 \
+\cb4                   ></div>\cb1 \
+\cb4                 </div>\cb1 \
+\cb4                 <span className=\cf6 \strokec6 "font-sport font-bold text-emerald-400 min-w-[45px] text-right"\cf0 \strokec2 >\cb1 \
+\cb4                   \{record.puntuacion\}\cb1 \
+\cb4                 </span>\cb1 \
+\cb4               </div>\cb1 \
+\cb4             </div>\cb1 \
+\cb4           ))\cb1 \
+\cb4         )\}\cb1 \
+\cb4       </div>\cb1 \
+\cb4     </div>\cb1 \
+\cb4   );\cb1 \
+\cb4 \};\cb1 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 export\cf0 \strokec2  \cf3 \strokec3 default\cf0 \strokec2  \cf5 \strokec5 ClassificationList\cf0 \strokec2 ;\cb1 \
+\
+\
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \cf5 \strokec5 React\cf0 \strokec2 , \{ useState, useEffect \} \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 'react'\cf0 \strokec2 ;\cb1 \
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \{ \cf5 \strokec5 EmojiLevel\cf0 \strokec2  \} \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 '../types'\cf0 \strokec2 ;\cb1 \
+\
+\cf3 \cb4 \strokec3 interface\cf0 \strokec2  \cf5 \strokec5 RatingFormProps\cf0 \strokec2  \{\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4   onSave: (nombre: \cf3 \strokec3 string\cf0 \strokec2 , puntuacion: \cf3 \strokec3 number\cf0 \strokec2 ) => \cf5 \strokec5 Promise\cf0 \strokec2 <\cf3 \strokec3 void\cf0 \strokec2 >;\cb1 \
+\cb4   isLoading: \cf3 \strokec3 boolean\cf0 \strokec2 ;\cb1 \
+\cb4 \}\cb1 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 const\cf0 \strokec2  \cf5 \strokec5 RatingForm\cf0 \strokec2 : \cf5 \strokec5 React\cf0 \strokec2 .\cf5 \strokec5 FC\cf0 \strokec2 <\cf5 \strokec5 RatingFormProps\cf0 \strokec2 > = (\{ onSave, isLoading \}) => \{\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4   \cf3 \strokec3 const\cf0 \strokec2  [nombre, setNombre] = useState(\cf6 \strokec6 ''\cf0 \strokec2 );\cb1 \
+\cb4   \cf3 \strokec3 const\cf0 \strokec2  [puntuacion, setPuntuacion] = useState(\cf9 \strokec9 50\cf0 \strokec2 );\cb1 \
+\cb4   \cf3 \strokec3 const\cf0 \strokec2  [emoji, setEmoji] = useState(\cf5 \strokec5 EmojiLevel\cf0 \strokec2 .\cf5 \strokec5 MEDIUM\cf0 \strokec2 );\cb1 \
+\
+\cb4   useEffect(() => \{\cb1 \
+\cb4     \cf3 \strokec3 if\cf0 \strokec2  (puntuacion <= \cf9 \strokec9 20\cf0 \strokec2 ) setEmoji(\cf5 \strokec5 EmojiLevel\cf0 \strokec2 .\cf5 \strokec5 VERY_LOW\cf0 \strokec2 );\cb1 \
+\cb4     \cf3 \strokec3 else\cf0 \strokec2  \cf3 \strokec3 if\cf0 \strokec2  (puntuacion <= \cf9 \strokec9 40\cf0 \strokec2 ) setEmoji(\cf5 \strokec5 EmojiLevel\cf0 \strokec2 .\cf5 \strokec5 LOW\cf0 \strokec2 );\cb1 \
+\cb4     \cf3 \strokec3 else\cf0 \strokec2  \cf3 \strokec3 if\cf0 \strokec2  (puntuacion <= \cf9 \strokec9 60\cf0 \strokec2 ) setEmoji(\cf5 \strokec5 EmojiLevel\cf0 \strokec2 .\cf5 \strokec5 MEDIUM\cf0 \strokec2 );\cb1 \
+\cb4     \cf3 \strokec3 else\cf0 \strokec2  \cf3 \strokec3 if\cf0 \strokec2  (puntuacion <= \cf9 \strokec9 85\cf0 \strokec2 ) setEmoji(\cf5 \strokec5 EmojiLevel\cf0 \strokec2 .\cf5 \strokec5 HIGH\cf0 \strokec2 );\cb1 \
+\cb4     \cf3 \strokec3 else\cf0 \strokec2  setEmoji(\cf5 \strokec5 EmojiLevel\cf0 \strokec2 .\cf5 \strokec5 MAX\cf0 \strokec2 );\cb1 \
+\cb4   \}, [puntuacion]);\cb1 \
+\
+\cb4   \cf3 \strokec3 const\cf0 \strokec2  handleSubmit = \cf3 \strokec3 async\cf0 \strokec2  (e: \cf5 \strokec5 React\cf0 \strokec2 .\cf5 \strokec5 FormEvent\cf0 \strokec2 ) => \{\cb1 \
+\cb4     e.preventDefault();\cb1 \
+\cb4     \cf3 \strokec3 if\cf0 \strokec2  (!nombre.trim()) \cf3 \strokec3 return\cf0 \strokec2 ;\cb1 \
+\cb4     \cf3 \strokec3 await\cf0 \strokec2  onSave(nombre, puntuacion);\cb1 \
+\cb4     setNombre(\cf6 \strokec6 ''\cf0 \strokec2 );\cb1 \
+\cb4     setPuntuacion(\cf9 \strokec9 50\cf0 \strokec2 );\cb1 \
+\cb4   \};\cb1 \
+\
+\cb4   \cf3 \strokec3 return\cf0 \strokec2  (\cb1 \
+\cb4     <div className=\cf6 \strokec6 "bg-slate-800/50 p-6 rounded-2xl border border-slate-700 shadow-xl backdrop-blur-sm mb-12"\cf0 \strokec2 >\cb1 \
+\cb4       <form onSubmit=\{handleSubmit\} className=\cf6 \strokec6 "space-y-8"\cf0 \strokec2 >\cb1 \
+\cb4         <div>\cb1 \
+\cb4           <label className=\cf6 \strokec6 "block text-sm font-semibold uppercase tracking-wider text-emerald-400 mb-2 font-sport"\cf0 \strokec2 >\cb1 \
+\cb4             \cf5 \strokec5 Nombre\cf0 \strokec2  del \cf5 \strokec5 Atleta\cf0 \cb1 \strokec2 \
+\cb4           </label>\cb1 \
+\cb4           <input\cb1 \
+\cb4             \cf3 \strokec3 type\cf0 \strokec2 =\cf6 \strokec6 "text"\cf0 \cb1 \strokec2 \
+\cb4             value=\{nombre\}\cb1 \
+\cb4             onChange=\{(e) => setNombre(e.target.value)\}\cb1 \
+\cb4             placeholder=\cf6 \strokec6 "Introduce tu nombre..."\cf0 \cb1 \strokec2 \
+\cb4             className=\cf6 \strokec6 "w-full bg-slate-900 border border-slate-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all"\cf0 \cb1 \strokec2 \
+\cb4             required\cb1 \
+\cb4           />\cb1 \
+\cb4         </div>\cb1 \
+\
+\cb4         <div className=\cf6 \strokec6 "text-center"\cf0 \strokec2 >\cb1 \
+\cb4           <div className=\cf6 \strokec6 "flex justify-between items-center mb-4"\cf0 \strokec2 >\cb1 \
+\cb4             <span className=\cf6 \strokec6 "text-sm font-semibold uppercase tracking-wider text-emerald-400 font-sport"\cf0 \strokec2 >\cf5 \strokec5 Rendimiento\cf0 \strokec2 </span>\cb1 \
+\cb4             <span className=\cf6 \strokec6 "text-4xl font-sport font-bold text-emerald-500"\cf0 \strokec2 >\{puntuacion\}%</span>\cb1 \
+\cb4           </div>\cb1 \
+\cb4           \cb1 \
+\cb4           <div className=\cf6 \strokec6 "relative pt-4 pb-8"\cf0 \strokec2 >\cb1 \
+\cb4             <input\cb1 \
+\cb4               \cf3 \strokec3 type\cf0 \strokec2 =\cf6 \strokec6 "range"\cf0 \cb1 \strokec2 \
+\cb4               min=\cf6 \strokec6 "0"\cf0 \cb1 \strokec2 \
+\cb4               max=\cf6 \strokec6 "100"\cf0 \cb1 \strokec2 \
+\cb4               value=\{puntuacion\}\cb1 \
+\cb4               onChange=\{(e) => setPuntuacion(parseInt(e.target.value))\}\cb1 \
+\cb4               className=\cf6 \strokec6 "w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"\cf0 \cb1 \strokec2 \
+\cb4             />\cb1 \
+\cb4           </div>\cb1 \
+\
+\cb4           <div className=\cf6 \strokec6 "text-7xl transition-all transform hover:scale-110 duration-200 ease-out select-none"\cf0 \strokec2 >\cb1 \
+\cb4             \{emoji\}\cb1 \
+\cb4           </div>\cb1 \
+\cb4         </div>\cb1 \
+\
+\cb4         <button\cb1 \
+\cb4           \cf3 \strokec3 type\cf0 \strokec2 =\cf6 \strokec6 "submit"\cf0 \cb1 \strokec2 \
+\cb4           disabled=\{isLoading || !nombre.trim()\}\cb1 \
+\cb4           className=\{\cf6 \strokec6 `w-full py-4 rounded-xl font-sport font-bold text-lg tracking-widest uppercase transition-all shadow-lg\cf0 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf6 \cb4 \strokec6             \cf0 \strokec2 $\{isLoading || !nombre.trim() \cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4               ? \cf6 \strokec6 'bg-slate-700 text-slate-500 cursor-not-allowed'\cf0 \strokec2  \cb1 \
+\cb4               : \cf6 \strokec6 'bg-emerald-500 hover:bg-emerald-400 text-slate-900 active:scale-95 shadow-emerald-500/20'\cf0 \cb1 \strokec2 \
+\cb4             \}\cf6 \strokec6 `\cf0 \strokec2 \}\cb1 \
+\cb4         >\cb1 \
+\cb4           \{isLoading ? \cf6 \strokec6 'Guardando...'\cf0 \strokec2  : \cf6 \strokec6 'Enviar Valoraci\'f3n'\cf0 \strokec2 \}\cb1 \
+\cb4         </button>\cb1 \
+\cb4       </form>\cb1 \
+\cb4     </div>\cb1 \
+\cb4   );\cb1 \
+\cb4 \};\cb1 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 export\cf0 \strokec2  \cf3 \strokec3 default\cf0 \strokec2  \cf5 \strokec5 RatingForm\cf0 \strokec2 ;\cb1 \
+\
+\
+\pard\pardeftab720\partightenfactor0
+\cf10 \cb4 \strokec10 <!DOCTYPE\cf11 \strokec11  html\cf10 \strokec10 >\cf0 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf12 \cb4 \strokec12 <\cf13 \strokec13 html\cf0 \cb4 \strokec2  \cf11 \cb4 \strokec11 lang\cf12 \strokec12 =\cf3 \cb4 \strokec3 "es"\cf12 \cb4 \strokec12 >\cf0 \cb1 \strokec2 \
+\cf12 \cb4 \strokec12 <\cf13 \strokec13 head\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4     \cf12 \cb4 \strokec12 <\cf13 \strokec13 meta\cf0 \cb4 \strokec2  \cf11 \cb4 \strokec11 charset\cf12 \strokec12 =\cf3 \cb4 \strokec3 "UTF-8"\cf12 \cb4 \strokec12 >\cf0 \cb1 \strokec2 \
+\cb4     \cf12 \cb4 \strokec12 <\cf13 \strokec13 meta\cf0 \cb4 \strokec2  \cf11 \cb4 \strokec11 name\cf12 \strokec12 =\cf3 \cb4 \strokec3 "viewport"\cf0 \strokec2  \cf11 \cb4 \strokec11 content\cf12 \strokec12 =\cf3 \cb4 \strokec3 "width=device-width, initial-scale=1.0"\cf12 \cb4 \strokec12 >\cf0 \cb1 \strokec2 \
+\cb4     \cf12 \cb4 \strokec12 <\cf13 \strokec13 title\cf12 \strokec12 >\cf0 \cb4 \strokec2 SportRate - Valoraci\'f3n\cf12 \cb4 \strokec12 </\cf13 \strokec13 title\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\cb4     \cf12 \cb4 \strokec12 <\cf13 \strokec13 script\cf0 \cb4 \strokec2  \cf11 \cb4 \strokec11 src\cf12 \strokec12 =\cf3 \cb4 \strokec3 "https://cdn.tailwindcss.com"\cf12 \cb4 \strokec12 ></\cf13 \strokec13 script\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\cb4     \cf12 \cb4 \strokec12 <\cf13 \strokec13 script\cf0 \cb4 \strokec2  \cf11 \cb4 \strokec11 src\cf12 \strokec12 =\cf3 \cb4 \strokec3 "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"\cf12 \cb4 \strokec12 ></\cf13 \strokec13 script\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\cb4     \cf12 \cb4 \strokec12 <\cf13 \strokec13 style\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\cb4         \cf3 \strokec3 @import\cf0 \strokec2  \cf14 \cb4 \strokec14 url\cf0 \cb4 \strokec2 (\cf6 \strokec6 'https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;800&display=swap'\cf0 \strokec2 );\cb1 \
+\cb4         \cb1 \
+\cb4         \cf13 \cb4 \strokec13 body\cf0 \cb4 \strokec2  \{\cb1 \
+\cb4             \cf11 \cb4 \strokec11 font-family:\cf0 \cb4 \strokec2  \cf6 \strokec6 'Inter'\cf0 \strokec2 , \cf14 \cb4 \strokec14 sans-serif\cf0 \cb4 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 background-color:\cf0 \cb4 \strokec2  \cf14 \cb4 \strokec14 #0f172a\cf0 \cb4 \strokec2 ;\cb1 \
+\cb4         \}\cb1 \
+\
+\cb4         \cf13 \cb4 \strokec13 .font-sport\cf0 \cb4 \strokec2  \{\cb1 \
+\cb4             \cf11 \cb4 \strokec11 font-family:\cf0 \cb4 \strokec2  \cf6 \strokec6 'Orbitron'\cf0 \strokec2 , \cf14 \cb4 \strokec14 sans-serif\cf0 \cb4 \strokec2 ;\cb1 \
+\cb4         \}\cb1 \
+\
+\cb4         \cf7 \strokec7 /* Custom range slider styling */\cf0 \cb1 \strokec2 \
+\cb4         \cf13 \cb4 \strokec13 input\cf0 \cb4 \strokec2 [\cf14 \cb4 \strokec14 type\cf0 \cb4 \strokec2 =\cf14 \cb4 \strokec14 range\cf0 \cb4 \strokec2 ]\cf13 \cb4 \strokec13 ::-webkit-slider-thumb\cf0 \cb4 \strokec2  \{\cb1 \
+\cb4             \cf11 \cb4 \strokec11 -webkit-appearance:\cf0 \cb4 \strokec2  \cf14 \cb4 \strokec14 none\cf0 \cb4 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 height:\cf0 \cb4 \strokec2  \cf9 \strokec9 24px\cf0 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 width:\cf0 \cb4 \strokec2  \cf9 \strokec9 24px\cf0 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 border-radius:\cf0 \cb4 \strokec2  \cf9 \strokec9 50%\cf0 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 background:\cf0 \cb4 \strokec2  \cf14 \cb4 \strokec14 #10b981\cf0 \cb4 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 cursor:\cf0 \cb4 \strokec2  \cf14 \cb4 \strokec14 pointer\cf0 \cb4 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 box-shadow:\cf0 \cb4 \strokec2  \cf9 \strokec9 0\cf0 \strokec2  \cf9 \strokec9 0\cf0 \strokec2  \cf9 \strokec9 10px\cf0 \strokec2  \cf14 \cb4 \strokec14 rgba(\cf9 \cb4 \strokec9 16\cf0 \strokec2 , \cf9 \strokec9 185\cf0 \strokec2 , \cf9 \strokec9 129\cf0 \strokec2 , \cf9 \strokec9 0.5\cf14 \cb4 \strokec14 )\cf0 \cb4 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 margin-top:\cf0 \cb4 \strokec2  \cf9 \strokec9 -8px\cf0 \strokec2 ;\cb1 \
+\cb4         \}\cb1 \
+\
+\cb4         \cf13 \cb4 \strokec13 input\cf0 \cb4 \strokec2 [\cf14 \cb4 \strokec14 type\cf0 \cb4 \strokec2 =\cf14 \cb4 \strokec14 range\cf0 \cb4 \strokec2 ]\cf13 \cb4 \strokec13 ::-webkit-slider-runnable-track\cf0 \cb4 \strokec2  \{\cb1 \
+\cb4             \cf11 \cb4 \strokec11 width:\cf0 \cb4 \strokec2  \cf9 \strokec9 100%\cf0 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 height:\cf0 \cb4 \strokec2  \cf9 \strokec9 8px\cf0 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 cursor:\cf0 \cb4 \strokec2  \cf14 \cb4 \strokec14 pointer\cf0 \cb4 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 background:\cf0 \cb4 \strokec2  \cf14 \cb4 \strokec14 #334155\cf0 \cb4 \strokec2 ;\cb1 \
+\cb4             \cf11 \cb4 \strokec11 border-radius:\cf0 \cb4 \strokec2  \cf9 \strokec9 4px\cf0 \strokec2 ;\cb1 \
+\cb4         \}\cb1 \
+\cb4     \cf12 \cb4 \strokec12 </\cf13 \strokec13 style\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf12 \cb4 \strokec12 <\cf13 \strokec13 script\cf0 \cb4 \strokec2  \cf11 \cb4 \strokec11 type\cf12 \strokec12 =\cf3 \cb4 \strokec3 "importmap"\cf12 \cb4 \strokec12 >\cf0 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4 \{\cb1 \
+\cb4   "imports": \{\cb1 \
+\cb4     "react": "https://esm.sh/react@^19.2.3",\cb1 \
+\cb4     "react-dom/": "https://esm.sh/react-dom@^19.2.3/",\cb1 \
+\cb4     "react/": "https://esm.sh/react@^19.2.3/"\cb1 \
+\cb4   \}\cb1 \
+\cb4 \}\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf12 \cb4 \strokec12 </\cf13 \strokec13 script\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\cf12 \cb4 \strokec12 </\cf13 \strokec13 head\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\cf12 \cb4 \strokec12 <\cf13 \strokec13 body\cf0 \cb4 \strokec2  \cf11 \cb4 \strokec11 class\cf12 \strokec12 =\cf3 \cb4 \strokec3 "text-slate-200"\cf12 \cb4 \strokec12 >\cf0 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4     \cf12 \cb4 \strokec12 <\cf13 \strokec13 div\cf0 \cb4 \strokec2  \cf11 \cb4 \strokec11 id\cf12 \strokec12 =\cf3 \cb4 \strokec3 "root"\cf12 \cb4 \strokec12 ></\cf13 \strokec13 div\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf12 \cb4 \strokec12 </\cf13 \strokec13 body\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\cf12 \cb4 \strokec12 </\cf13 \strokec13 html\cf12 \strokec12 >\cf0 \cb1 \strokec2 \
+\
+\
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \cf5 \strokec5 React\cf0 \strokec2  \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 'react'\cf0 \strokec2 ;\cb1 \
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \cf5 \strokec5 ReactDOM\cf0 \strokec2  \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 'react-dom/client'\cf0 \strokec2 ;\cb1 \
+\cf3 \cb4 \strokec3 import\cf0 \strokec2  \cf5 \strokec5 App\cf0 \strokec2  \cf3 \strokec3 from\cf0 \strokec2  \cf6 \strokec6 './App'\cf0 \strokec2 ;\cb1 \
+\
+\cf3 \cb4 \strokec3 const\cf0 \strokec2  rootElement = document.getElementById(\cf6 \strokec6 'root'\cf0 \strokec2 );\cb1 \
+\cf3 \cb4 \strokec3 if\cf0 \strokec2  (!rootElement) \{\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4   \cf3 \strokec3 throw\cf0 \strokec2  \cf3 \strokec3 new\cf0 \strokec2  \cf5 \strokec5 Error\cf0 \strokec2 (\cf6 \strokec6 "Could not find root element to mount to"\cf0 \strokec2 );\cb1 \
+\cb4 \}\cb1 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 const\cf0 \strokec2  root = \cf5 \strokec5 ReactDOM\cf0 \strokec2 .createRoot(rootElement);\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4 root.render(\cb1 \
+\cb4   <\cf5 \strokec5 React\cf0 \strokec2 .\cf5 \strokec5 StrictMode\cf0 \strokec2 >\cb1 \
+\cb4     <\cf5 \strokec5 App\cf0 \strokec2  />\cb1 \
+\cb4   </\cf5 \strokec5 React\cf0 \strokec2 .\cf5 \strokec5 StrictMode\cf0 \strokec2 >\cb1 \
+\cb4 );\cb1 \
+\
+\cb4 \{\cb1 \
+\cb4   \cf6 \strokec6 "name"\cf0 \strokec2 : \cf14 \cb4 \strokec14 "SportRate - Valoraci\'f3n Deportiva"\cf0 \cb4 \strokec2 ,\cb1 \
+\cb4   \cf6 \strokec6 "description"\cf0 \strokec2 : \cf14 \cb4 \strokec14 "Una aplicaci\'f3n de valoraci\'f3n din\'e1mica con estilo deportivo y conexi\'f3n a Supabase para seguimiento de puntuaciones."\cf0 \cb4 \strokec2 ,\cb1 \
+\cb4   \cf6 \strokec6 "requestFramePermissions"\cf0 \strokec2 : []\cb1 \
+\cb4 \}\cb1 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb4 \strokec7 // DECLARACI\'d3N PARA EL CLIENTE GLOBAL DE CDN\cf0 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 declare\cf0 \strokec2  \cf3 \strokec3 var\cf0 \strokec2  supabase: \cf3 \strokec3 any\cf0 \strokec2 ;\cb1 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb4 \strokec7 // RELLENA ESTAS CONSTANTES CON TUS CREDENCIALES\cf0 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 const\cf0 \strokec2  \cf5 \strokec5 URL_SUPABASE\cf0 \strokec2  = \cf6 \strokec6 "https://kysngoielwzdljbxuvll.supabase.co"\cf0 \strokec2 ;\cb1 \
+\cf3 \cb4 \strokec3 const\cf0 \strokec2  \cf5 \strokec5 KEY_SUPABASE\cf0 \strokec2  = \cf6 \strokec6 "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5c25nb2llbHd6ZGxqYnh1dmxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY2NTYyNjEsImV4cCI6MjA4MjIzMjI2MX0.v6Rvvb3v1ZO7vao9p-JKk-pK4Hq8VN3AnVVwiW0kgsw"\cf0 \strokec2 ;\cb1 \
+\
+\cf3 \cb4 \strokec3 export\cf0 \strokec2  \cf3 \strokec3 const\cf0 \strokec2  getSupabaseClient = () => \{\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4   \cf3 \strokec3 if\cf0 \strokec2  (!\cf5 \strokec5 URL_SUPABASE\cf0 \strokec2  || !\cf5 \strokec5 KEY_SUPABASE\cf0 \strokec2 ) \{\cb1 \
+\cb4     console.warn(\cf6 \strokec6 "Faltan las credenciales de Supabase. La app no podr\'e1 guardar datos."\cf0 \strokec2 );\cb1 \
+\cb4     \cf3 \strokec3 return\cf0 \strokec2  \cf3 \strokec3 null\cf0 \strokec2 ;\cb1 \
+\cb4   \}\cb1 \
+\cb4   \cf3 \strokec3 return\cf0 \strokec2  supabase.createClient(\cf5 \strokec5 URL_SUPABASE\cf0 \strokec2 , \cf5 \strokec5 KEY_SUPABASE\cf0 \strokec2 );\cb1 \
+\cb4 \};\cb1 \
+\
+\
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 export\cf0 \strokec2  \cf3 \strokec3 interface\cf0 \strokec2  \cf5 \strokec5 ClasificacionRecord\cf0 \strokec2  \{\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4   id?: \cf3 \strokec3 number\cf0 \strokec2 ;\cb1 \
+\cb4   nombre: \cf3 \strokec3 string\cf0 \strokec2 ;\cb1 \
+\cb4   puntuacion: \cf3 \strokec3 number\cf0 \strokec2 ;\cb1 \
+\cb4   created_at?: \cf3 \strokec3 string\cf0 \strokec2 ;\cb1 \
+\cb4 \}\cb1 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf3 \cb4 \strokec3 export\cf0 \strokec2  \cf3 \strokec3 enum\cf0 \strokec2  \cf5 \strokec5 EmojiLevel\cf0 \strokec2  \{\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb4   \cf5 \strokec5 VERY_LOW\cf0 \strokec2  = \cf6 \strokec6 '\uc0\u55357 \u56875 '\cf0 \strokec2 ,\cb1 \
+\cb4   \cf5 \strokec5 LOW\cf0 \strokec2  = \cf6 \strokec6 '\uc0\u55357 \u56853 '\cf0 \strokec2 ,\cb1 \
+\cb4   \cf5 \strokec5 MEDIUM\cf0 \strokec2  = \cf6 \strokec6 '\uc0\u55357 \u56848 '\cf0 \strokec2 ,\cb1 \
+\cb4   \cf5 \strokec5 HIGH\cf0 \strokec2  = \cf6 \strokec6 '\uc0\u9889 '\cf0 \strokec2 ,\cb1 \
+\cb4   \cf5 \strokec5 MAX\cf0 \strokec2  = \cf6 \strokec6 '\uc0\u55356 \u57286 '\cf0 \cb1 \strokec2 \
+\cb4 \}\cb1 \
+\
+}
